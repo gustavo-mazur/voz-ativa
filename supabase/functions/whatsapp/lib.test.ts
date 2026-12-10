@@ -8,7 +8,7 @@ import {
   isWebhookSecretValid,
 } from './lib.ts'
 
-const LINK = 'https://urbana-app.vercel.app/chamado/SHL-2026-0008'
+const LINK = 'http://localhost:3000/chamado/SHL-2026-0008'
 const RODAPE = '_Voz Ativa — sua cidade, sua voz._'
 
 Deno.test('montarMensagem para EM_ANALISE (chamado em análise)', () => {

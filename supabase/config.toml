@@ -420,10 +420,10 @@ s3_secret_key = "env(S3_SECRET_KEY)"
 project_id = "SEU_PROJECT_REF"
 
 [remotes.production.auth]
-site_url = "https://urbana-app.vercel.app"
+site_url = "https://SEU-DOMINIO-DO-APP"
 additional_redirect_urls = [
-  "https://urbana-app.vercel.app/**",
-  "https://urbana-app-admin.vercel.app/**",
+  "https://SEU-DOMINIO-DO-APP/**",
+  "https://SEU-DOMINIO-DO-PAINEL/**",
   "http://localhost:3000/**",
   "http://127.0.0.1:3000/**",
 ]

@@ -1,4 +1,11 @@
-const APP_URL = 'https://urbana-app.vercel.app'
+// URL pública do app do cidadão. Configure a secret APP_URL na Edge Function.
+const APP_URL = (() => {
+  try {
+    return Deno.env.get('APP_URL')
+  } catch {
+    return undefined
+  }
+})() ?? 'http://localhost:3000'
 const RODAPE = '_Voz Ativa — sua cidade, sua voz._'
 
 function saudacao(nickname?: string | null): string {

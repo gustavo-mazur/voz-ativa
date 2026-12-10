@@ -4,17 +4,6 @@ Aplicativo web (PWA) para moradores de Santa Helena (PR) registrarem problemas u
 
 O projeto nasceu no Projeto Integrador da UTFPR (veja [Autoria e registro](#autoria-e-registro)).
 
-## Capturas de tela
-
-[CONFIRMAR: adicionar capturas de tela em `docs/imagens/` e referenciá-las aqui]
-
-| Tela                          | Imagem                                    |
-| ----------------------------- | ----------------------------------------- |
-| Mapa do cidadão               | [CONFIRMAR: captura do mapa público]      |
-| Novo chamado (foto e GPS)     | [CONFIRMAR: captura do formulário]        |
-| Acompanhamento por protocolo  | [CONFIRMAR: captura da página do chamado] |
-| Painel da prefeitura          | [CONFIRMAR: captura do dashboard]         |
-
 ## O que o sistema faz
 
 ### Para o cidadão (`apps/web`)
@@ -149,7 +138,7 @@ docker compose up -d             # Evolution API em 127.0.0.1:8081
 Observações:
 
 - O gerenciador web da Evolution (serviço `frontend` do compose) usa a porta 3000, a mesma do `apps/web`. Suba um de cada vez ou altere a porta no `docker-compose.yml`.
-- Para que o Supabase (nuvem) alcance a Evolution API local, é preciso expô-la publicamente, por exemplo com um túnel. A URL é configurada na secret `EVOLUTION_API_URL` das Edge Functions, junto com `EVOLUTION_API_KEY`, `EVOLUTION_INSTANCE` e `WEBHOOK_SECRET` (`npx supabase secrets set ...`).
+- Para que o Supabase (nuvem) alcance a Evolution API local, é preciso expô-la publicamente, por exemplo com um túnel. A URL é configurada na secret `EVOLUTION_API_URL` das Edge Functions, junto com `EVOLUTION_API_KEY`, `EVOLUTION_INSTANCE` e `WEBHOOK_SECRET` (`npx supabase secrets set ...`). Configure também `APP_URL` com o endereço público do app do cidadão, usado nos links enviados pelo WhatsApp.
 - A URL da Edge Function usada pelo gatilho de banco está na migration `20260618024237_whatsapp_chamado_criado_webhook.sql` e precisa ser ajustada para o seu projeto.
 
 ## Testes
@@ -170,7 +159,7 @@ Lint: `npm --prefix apps/web run lint` e `npm --prefix apps/admin run lint`.
 
 ## Autoria e registro
 
-Desenvolvido por uma equipe de cinco pessoas no Projeto Integrador da UTFPR [CONFIRMAR: campus, curso, semestre e professores orientadores].
+Desenvolvido por uma equipe de cinco pessoas no Projeto Integrador do curso de Ciência da Computação da UTFPR, Câmpus Santa Helena.
 
 ### Equipe
 
@@ -184,9 +173,6 @@ O programa de computador Voz Ativa está registrado no INPI (processo BR51202601
 
 ## Licença
 
-[CONFIRMAR: licença do código]. A titularidade do software é da UTFPR, então a escolha da licença (por exemplo, uma licença de código aberto) depende de autorização da instituição. Até a definição, nenhuma licença é concedida (o `package.json` indica `UNLICENSED`).
+Código aberto sob a [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). Você pode usar, estudar, modificar e redistribuir. Se oferecer uma versão modificada como serviço na rede, precisa disponibilizar o código-fonte dessa versão sob a mesma licença.
 
-Pontos que também precisam de confirmação antes da publicação:
-
-- [CONFIRMAR: origem e licença dos pesos `apps/api/models/yolov8n-face.pt`. Modelos derivados do YOLOv8 costumam ter licença própria (como a AGPL-3.0 da Ultralytics), que pode impor condições ao restante do código.]
-- [CONFIRMAR: uso da marca e do logotipo da UTFPR (`apps/*/public/utfpr-logo.png`)]
+O microsserviço de desfoque de rostos (`apps/api`) usa pesos derivados do YOLOv8, da Ultralytics, distribuído sob AGPL-3.0. O logotipo da UTFPR (`apps/*/public/utfpr-logo.png`) é marca da universidade e não está coberto por esta licença.
