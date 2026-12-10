@@ -1,0 +1,152 @@
+:root {
+  --background: #ffffff;
+  --foreground: #1f2937;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ── Comportamento de app nativo ───────────────────────────────────
+   Sem rubber-band/pull-to-refresh esticando a página, sem flash cinza
+   de toque do Android, sem atraso de double-tap-to-zoom (pinça continua
+   funcionando pra acessibilidade). */
+html {
+  overscroll-behavior-y: none;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Controles de UI não são texto de documento: toque longo não deve
+   iniciar seleção. Conteúdo (parágrafos, títulos, inputs) segue selecionável. */
+button,
+a,
+nav,
+label,
+summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Imagens da UI: sem menu de contexto de imagem no toque longo (iOS)
+   nem arrasto fantasma (desktop) */
+img,
+svg {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Leaflet: chrome do mapa alinhado ao design system ─────────────
+   Popup como cartão do DS (raio 16px, borda 1px, sombra flutuante)
+   e tipografia Geist em vez do default do Leaflet. */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: 4px;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  line-height: 28px;
+  top: 6px;
+  right: 6px;
+  border-radius: 9999px;
+  color: #6b7280;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.leaflet-container {
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* O reset `.leaflet-container a { color: #0078A8 }` do Leaflet vence a classe
+   do emotion e apagava o texto dos botões Chakra dentro do popup.
+   Restaura a cor da variante via CSS vars do Chakra. */
+.leaflet-popup-content a.chakra-button {
+  color: var(--va-popup-button-color, inherit);
+}
+
+/* Pin customizado (divIcon): sem caixa/fundo default */
+.custom-map-pin {
+  background: transparent;
+  border: none;
+}
+
+/* Clusters na cor da marca em vez do verde/amarelo default.
+   O CSS do react-leaflet-cluster carrega depois do globals (import dinâmico),
+   então a especificidade extra de .leaflet-container garante a vitória. */
+.leaflet-container .marker-cluster-small,
+.leaflet-container .marker-cluster-medium,
+.leaflet-container .marker-cluster-large {
+  background-color: rgba(26, 86, 219, 0.2);
+}
+
+.leaflet-container .marker-cluster-small div,
+.leaflet-container .marker-cluster-medium div,
+.leaflet-container .marker-cluster-large div {
+  background-color: #1a56db;
+  color: #ffffff;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+}
+
+/* Spinner do banner de outbox pendente */
+@keyframes outbox-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.outbox-spin {
+  animation: outbox-spin 1.2s linear infinite;
+}
+
+/* Movimento reduzido: transições viram cortes secos */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

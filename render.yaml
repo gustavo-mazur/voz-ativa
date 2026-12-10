@@ -1,0 +1,12 @@
+# Blueprint do Render.com — microsserviço de blur de rostos (YOLOv8)
+# Importe este repositório em https://dashboard.render.com (New → Blueprint).
+services:
+  - type: web
+    name: voz-ativa-blur-api
+    runtime: docker
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /
+    autoDeploy: true

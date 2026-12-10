@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+# .pt nao e' usado em runtime (so o .onnx). Fica fora da imagem.
+*.pt
+# Script one-off de export (usa ultralytics, que nao esta no runtime)
+_export_and_test.py

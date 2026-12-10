@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voz Ativa — Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tinta: #0E1A33;
+      --papel: #F6F2EB;
+      --acento: #B45309;
+      --texto-2: #5B6472;
+      --linha: rgba(14, 26, 51, 0.16);
+      --linha-escura: rgba(246, 242, 235, 0.22);
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--sans);
+      background: #000;
+      color: var(--tinta);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .slide {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8vh 7vw;
+      background: var(--papel);
+      color: var(--tinta);
+    }
+    .slide.ativo { display: flex; }
+    .slide--azul { background: var(--tinta); color: var(--papel); }
+
+    /* Tipografia base */
+    .slide h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.018em;
+      font-size: clamp(2rem, 5.8vw, 5rem);
+      font-optical-sizing: auto;
+    }
+    .slide h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+    }
+    .slide .sub {
+      font-family: var(--sans);
+      color: var(--texto-2);
+      font-size: clamp(0.95rem, 2.1vw, 1.5rem);
+      line-height: 1.45;
+      margin-top: 1.6vh;
+      max-width: 62ch;
+    }
+    .slide--azul .sub { color: rgba(246, 242, 235, 0.72); }
+
+    /* Eyebrow editorial: rótulo em caixa alta com filete */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: clamp(0.7rem, 1.3vw, 0.95rem);
+      font-weight: 600;
+      color: var(--acento);
+      margin-bottom: 2.4vh;
+    }
+    .eyebrow::before {
+      content: "";
+      width: clamp(1.5rem, 3vw, 2.6rem);
+      height: 1px;
+      background: currentColor;
+      opacity: 0.75;
+      flex: none;
+    }
+    .slide--azul .eyebrow { color: rgba(246, 242, 235, 0.7); }
+
+    /* Capa: o nome do app como logotipo editorial */
+    .capa .eyebrow {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(3.5rem, 11vw, 7.5rem);
+      letter-spacing: -0.015em;
+      text-transform: none;
+      color: var(--papel);
+      line-height: 1;
+      margin-bottom: 3.5vh;
+      font-optical-sizing: auto;
+    }
+    .capa .eyebrow::before { display: none; }
+    .capa .eyebrow::after {
+      content: "";
+      display: block;
+      width: clamp(2rem, 5vw, 4rem);
+      height: 2px;
+      background: var(--acento);
+      margin-top: 2.2vh;
+    }
+
+    /* Colunas com filete superior */
+    .cols { display: flex; gap: 4vw; margin-top: 4vh; }
+    .cols > div {
+      flex: 1;
+      padding-top: 1.8vh;
+      border-top: 1px solid var(--linha);
+    }
+    .slide--azul .cols > div { border-top-color: var(--linha-escura); }
+    .cols h2 { font-size: clamp(1.15rem, 2.6vw, 2rem); }
+    .cols p {
+      font-family: var(--sans);
+      color: var(--texto-2);
+      font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+      line-height: 1.5;
+      margin-top: 1.2vh;
+      max-width: 38ch;
+    }
+    .slide--azul .cols p { color: rgba(246, 242, 235, 0.68); }
+
+    /* Passos: numerais em serif de acento + filete */
+    .passos { display: flex; gap: 3.5vw; margin-top: 5vh; }
+    .passo {
+      flex: 1;
+      padding-top: 2vh;
+      border-top: 1px solid var(--linha);
+    }
+    .passo .n {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(1.6rem, 3.6vw, 2.8rem);
+      color: var(--acento);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-optical-sizing: auto;
+    }
+    .passo p {
+      font-family: var(--sans);
+      font-size: clamp(0.95rem, 2vw, 1.4rem);
+      line-height: 1.45;
+      margin-top: 1.4vh;
+      max-width: 26ch;
+    }
+
+    /* Número destaque (5.570) em serif de acento */
+    .num {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(3.5rem, 14vw, 11rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: var(--acento);
+      font-optical-sizing: auto;
+    }
+
+    /* CTA do pedido: frase-âncora com filete de acento */
+    .cta {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.018em;
+      font-optical-sizing: auto;
+    }
+    .cta::before {
+      content: "";
+      display: block;
+      width: clamp(2rem, 4vw, 3.5rem);
+      height: 2px;
+      background: var(--acento);
+      margin-bottom: 2.4vh;
+    }
+
+    /* Chrome editorial: índice (sup. esq.) e tempo (sup. dir.) */
+    #chip, #indice {
+      position: fixed;
+      top: 3vh;
+      z-index: 10;
+      font-family: var(--sans);
+      font-size: clamp(0.7rem, 1.3vw, 0.95rem);
+      letter-spacing: 0.1em;
+      color: var(--texto-2);
+      font-weight: 500;
+    }
+    #indice { left: 7vw; }
+    #chip { right: 7vw; display: none; }
+    #chip::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--acento);
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 0.6em;
+    }
+    #chip.sobre-azul, #indice.sobre-azul { color: rgba(246, 242, 235, 0.7); }
+
+    /* Barra de progresso: filete fino de acento */
+    #progress {
+      position: fixed;
+      bottom: 0; left: 0;
+      height: 3px;
+      width: 0;
+      background: var(--acento);
+      transition: width 0.3s ease;
+      z-index: 10;
+    }
+
+    /* Notas do apresentador */
+    #notas {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      background: rgba(14, 26, 51, 0.97);
+      color: var(--papel);
+      padding: 3.2vh 7vw;
+      display: none;
+      font-family: var(--sans);
+      font-size: clamp(0.95rem, 2vw, 1.4rem);
+      line-height: 1.55;
+      max-height: 42vh;
+      overflow: auto;
+    }
+    #notas.ativo { display: block; }
+    #notas .rotulo {
+      color: var(--acento);
+      font-size: 0.8em;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 600;
+      margin-bottom: 0.6em;
+    }
+    #notas-print { display: none; }
+
+    @media print {
+      body { overflow: visible; background: #fff; }
+      .slide, #progress, #chip, #indice, #notas { display: none !important; }
+      #notas-print { display: block !important; color: #000; }
+      #notas-print .item { margin-bottom: 1.5em; page-break-inside: avoid; }
+      #notas-print h3 { font-size: 14pt; }
+      #notas-print p { font-size: 11pt; }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide slide--azul capa" data-tempo="">
+    <p class="eyebrow">Voz Ativa</p>
+    <h1>A cidade na palma da mão.</h1>
+    <p class="sub">O cidadão reporta. A prefeitura resolve. Com transparência.</p>
+    <p class="sub">Gustavo · Projeto Integrador II · Santa Helena/PR</p>
+  </section>
+
+  <section class="slide slide--azul" data-tempo="0:00–0:20">
+    <h1>Um buraco na rua há semanas.<br>A quem o cidadão recorre?</h1>
+  </section>
+
+  <section class="slide" data-tempo="0:20–0:50">
+    <p class="eyebrow">O problema</p>
+    <div class="cols">
+      <div><h2>O cidadão não sabe a quem recorrer.</h2><p>Liga, manda mensagem, não tem retorno — e desiste.</p></div>
+      <div><h2>A prefeitura não tem dados para priorizar.</h2><p>Reclamações soltas, sem mapa, sem histórico, sem rastreio.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" data-tempo="0:50–1:40">
+    <p class="eyebrow">A solução</p>
+    <h1>Reportar leva poucos toques.</h1>
+    <div class="passos">
+      <div class="passo"><div class="n">1</div><p>Foto + GPS + descrição</p></div>
+      <div class="passo"><div class="n">2</div><p>Protocolo de acompanhamento</p></div>
+      <div class="passo"><div class="n">3</div><p>Aviso por WhatsApp a cada atualização</p></div>
+    </div>
+  </section>
+
+  <section class="slide slide--azul" data-tempo="0:50–1:40">
+    <p class="eyebrow">Demonstração</p>
+    <h1>Deixa eu mostrar ao vivo.</h1>
+    <p class="sub">Abrir o aplicativo real.</p>
+  </section>
+
+  <section class="slide" data-tempo="1:40–2:10">
+    <p class="eyebrow">Por que agora</p>
+    <div class="cols">
+      <div><h2>PWA</h2><p>Sem instalar da loja — abre no navegador.</p></div>
+      <div><h2>WhatsApp</h2><p>O canal que o cidadão já usa todo dia.</p></div>
+    </div>
+    <div class="cols">
+      <div><h2>Multi-tenant</h2><p>Arquitetura desenhada para replicar em outros municípios.</p></div>
+      <div><h2>Baixo custo</h2><p>Infraestrutura gerenciada, sem servidor próprio.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" data-tempo="2:10–2:40">
+    <p class="eyebrow">Mercado e modelo</p>
+    <p class="num">5.570</p>
+    <p class="sub">municípios brasileiros — a grande maioria sem canal digital de reporte.</p>
+    <h2 style="margin-top:4vh; font-size:clamp(1.25rem,3vw,2.25rem);">Piloto gratuito → SaaS de baixo custo por município.</h2>
+    <p class="sub">Viabilizável por emenda parlamentar ou convênio.</p>
+  </section>
+
+  <section class="slide slide--azul" data-tempo="2:40–3:00">
+    <p class="eyebrow">O pedido</p>
+    <p class="cta">Um piloto gratuito em Santa Helena.</p>
+    <p class="sub">Sem custo. Sem compromisso de continuidade. 30 dias para provar com dados reais.</p>
+  </section>
+
+  <section class="slide slide--azul" data-tempo="">
+    <h1>Obrigado.</h1>
+    <p class="sub">Voz Ativa · Gustavo · Santa Helena/PR</p>
+  </section>
+
+  <div id="indice"></div>
+  <div id="chip"></div>
+  <div id="notas"></div>
+  <div id="notas-print"></div>
+  <div id="progress"></div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+
+    function goTo(n) {
+      current = Math.max(0, Math.min(n, slides.length - 1));
+      slides.forEach((s, i) => s.classList.toggle('ativo', i === current));
+      document.getElementById('progress').style.width =
+        ((current + 1) / slides.length * 100) + '%';
+      renderApoio();
+    }
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+      else if (e.key === 'n' || e.key === 'N') {
+        notasVisiveis = !notasVisiveis;
+        renderApoio();
+      }
+    });
+
+    const NOTAS = [
+      'Capa — aguardar a banca, respirar, iniciar com calma.',
+      'Hoje, um morador de Santa Helena sai de casa, encontra um buraco na rua na frente de casa, tira foto com o celular — e não sabe para quem mandar. Liga para a prefeitura, cai em secretaria errada, desiste. O buraco continua lá na semana seguinte.',
+      'Esse cidadão não tem canal. Não existe um lugar onde ele registre o problema, receba um número de protocolo e acompanhe o que está sendo feito. Do outro lado, o gestor municipal também sofre: as demandas chegam por WhatsApp informal, por ligação, por bilhete. Sem registro, sem prioridade, sem dados. Como decidir onde investir a verba de manutenção sem saber onde estão os problemas mais críticos da cidade?',
+      'É exatamente isso que o Voz Ativa resolve. Deixa eu mostrar. O cidadão acessa pelo navegador do celular. Em quatro passos — foto, categoria, localização e confirmação — o problema está registrado. Ele recebe na hora o protocolo SHL-2026-0042. A qualquer momento ele pode acompanhar o status: Aberto, Em Análise, Em Execução, Resolvido. Quando a prefeitura atualiza o status, o cidadão recebe uma mensagem automática no WhatsApp — sem precisar abrir o app. No painel da prefeitura, os incidentes aparecem no mapa, agrupados por proximidade e categoria. O gestor vê os KPIs, muda o status e, se precisar, gera um relatório em PDF por secretaria. Tudo rastreado, tudo documentado.',
+      'Demonstrar o aplicativo ao vivo. NOTA: demonstrar o painel admin em ambiente de desenvolvimento (o painel ainda não está acessível em produção).',
+      'O produto está construído e funcionando. O cidadão consegue abrir um chamado com foto e GPS, acompanhar o status e ser notificado no WhatsApp — hoje, em ambiente de desenvolvimento. A prefeitura de Santa Helena não tem solução equivalente. E o início de mandato é o melhor momento para consolidar um canal de diálogo direto com o cidadão. A arquitetura foi desenhada para replicar em outros municípios — sem servidor próprio, sem custo de infraestrutura pesado.',
+      'O Brasil tem 5.570 municípios. A grande maioria não possui canal digital oficial para reporte de problemas urbanos. Começamos pelo Paraná. O modelo é simples: piloto gratuito agora em Santa Helena — sem contrato, sem licitação, sem desembolso. Após validação, o produto pode ser sustentado por uma mensalidade acessível por município, viabilizável por emenda parlamentar ou convênio com o estado, dentro dos limites de dispensa da Lei 14.133/2021.',
+      'O nosso pedido é um só: o apoio da Câmara Municipal de Santa Helena para lançar o piloto gratuito nos próximos trinta dias. Sem custo para a prefeitura, sem compromisso de continuidade. Só a chance de provar, com dados reais, que Santa Helena pode ser referência em gestão urbana participativa no Paraná.',
+      'Obrigado — agradecer e abrir para perguntas.'
+    ];
+    let notasVisiveis = false;
+
+    function renderApoio() {
+      const slide = slides[current];
+      const tempo = slide.getAttribute('data-tempo');
+      const escura = slide.classList.contains('slide--azul');
+
+      const chip = document.getElementById('chip');
+      chip.textContent = tempo || '';
+      chip.style.display = tempo ? 'block' : 'none';
+      chip.classList.toggle('sobre-azul', escura);
+
+      const indice = document.getElementById('indice');
+      const idx = String(current + 1).padStart(2, '0');
+      const tot = String(slides.length).padStart(2, '0');
+      indice.textContent = idx + ' / ' + tot;
+      indice.classList.toggle('sobre-azul', escura);
+
+      const notas = document.getElementById('notas');
+      notas.innerHTML = '<div class="rotulo">Nota do apresentador' +
+        (tempo ? ' · ' + tempo : '') + '</div>' + (NOTAS[current] || '');
+      notas.classList.toggle('ativo', notasVisiveis);
+    }
+
+    document.getElementById('notas-print').innerHTML = Array.from(slides).map((s, i) => {
+      const t = s.getAttribute('data-tempo');
+      return '<div class="item"><h3>Slide ' + (i + 1) + (t ? ' · ' + t : '') +
+        '</h3><p>' + (NOTAS[i] || '') + '</p></div>';
+    }).join('');
+
+    goTo(0);
+  </script>
+</body>
+</html>

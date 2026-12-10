@@ -1,0 +1,27 @@
+{
+  "entry": [
+    "apps/web/src/**/*.{ts,tsx}",
+    "apps/admin/src/**/*.{ts,tsx}"
+  ],
+  "ignorePatterns": [
+    "**/*.generated.ts",
+    "**/*.test.{ts,tsx}",
+    "**/*.spec.{ts,tsx}",
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/supabase/migrations/**"
+  ],
+  "ignoreDependencies": [
+    "autoprefixer",
+    "postcss"
+  ],
+  "rules": {
+    "unused-files": "warn",
+    "unused-exports": "warn"
+  },
+  "health": {
+    "maxCyclomatic": 20,
+    "maxCognitive": 15,
+    "maxCrap": 30
+  }
+}

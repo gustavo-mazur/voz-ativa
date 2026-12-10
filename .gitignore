@@ -1,0 +1,53 @@
+# Variáveis de ambiente — nunca commitar valores reais.
+# Apenas os arquivos *.example (com placeholders) ficam versionados.
+.env
+.env.*
+!.env.example
+!.env.*.example
+.env*.local
+supabase/functions/.env
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Chaves e certificados
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Ferramentas locais
+.mcp.json
+
+# Supabase temp
+supabase/.temp/
+supabase/.branches/
+
+# Node
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Git Worktrees
+.worktrees/
+
+# Logs, processos e arquivos de sistema
+*.log
+*.pid
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Modelo ONNX gerado (103MB, acima do limite de 100MB do GitHub).
+# Gerado localmente a partir do .pt via apps/api/_export_and_test.py.
+apps/api/models/*.onnx
+
+# Deploy
+.vercel

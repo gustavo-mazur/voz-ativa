@@ -1,0 +1,33 @@
+{
+  "name": "voz-ativa",
+  "version": "1.0.0",
+  "description": "Voz Ativa: PWA para reporte de problemas urbanos em Santa Helena (PR)",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm --prefix apps/web test",
+    "format": "prettier --write .",
+    "fallow": "fallow",
+    "fallow:health": "fallow health",
+    "fallow:dead-code": "fallow dead-code",
+    "fallow:dupes": "fallow dupes",
+    "fallow:audit": "fallow audit",
+    "fallow:security": "fallow security"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gustavo-mazur/voz-ativa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/gustavo-mazur/voz-ativa/issues"
+  },
+  "homepage": "https://github.com/gustavo-mazur/voz-ativa#readme",
+  "devDependencies": {
+    "fallow": "^2.98.0",
+    "prettier": "^3.8.3",
+    "supabase": "^2.100.1"
+  }
+}

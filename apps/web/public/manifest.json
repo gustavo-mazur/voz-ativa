@@ -1,0 +1,57 @@
+{
+  "name": "Voz Ativa — Santa Helena",
+  "short_name": "Voz Ativa",
+  "description": "Reporte e acompanhe problemas urbanos de Santa Helena, PR, direto da palma da mão.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["government", "utilities"],
+  "theme_color": "#FFFFFF",
+  "background_color": "#F9FAFB",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Reportar problema",
+      "short_name": "Reportar",
+      "description": "Abrir um novo chamado com foto",
+      "url": "/novo-chamado",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Meus chamados",
+      "short_name": "Chamados",
+      "description": "Acompanhar seus chamados",
+      "url": "/meus-chamados",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

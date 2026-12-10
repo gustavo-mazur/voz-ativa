@@ -1,0 +1,8 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ícone do app: o mesmo pin da marca usado nos mapas (lib/map-pin.ts), branco sobre o azul municipal. -->
+  <rect width="512" height="512" fill="#1A56DB"/>
+  <g transform="translate(136, 106) scale(10)">
+    <path d="M12 0C5.37 0 0 5.37 0 12C0 21 12 30 12 30C12 30 24 21 24 12C24 5.37 18.63 0 12 0Z" fill="#FFFFFF"/>
+    <circle cx="12" cy="12" r="5" fill="#1A56DB"/>
+  </g>
+</svg>
